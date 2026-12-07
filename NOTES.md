@@ -47,12 +47,20 @@ Measured, not assumed: retrieval hit@3 **1.00**, recall@3 **0.94**.
 is supported — in the KB, a derived total with KB components, or a number the customer
 wrote — and (b) its reply shares a topic concept with the retrieved docs, using a
 script-independent lexicon (so a romanised answer over an English source matches). Lexical
-overlap is reported but does not gate; refusals/acks are scored separately.
+overlap is reported but does not gate; refusals/acks are scored separately. This 1.0 is a
+**regression guard, not a truth oracle** — the composer can only emit validated facts and
+the concept check reuses the retrieval lexicon, so it cannot *fall*. The number to trust for
+answer quality is the independent, label-anchored **reference token-F1 (0.78)**.
 
-**Honesty about the baseline run.** No key or SDK was available, so it ran `--mock`: real
-pipeline and call/token accounting, but placeholder replies and all-null lead extraction.
-Its **quality** rows are a floor, not a verdict; its **cost/call** rows are real.
-`eval.py --engine baseline --real` with a key replaces the mock rows unchanged.
+**Honesty about the baseline run.** No key was available to me, so the baseline ran
+`--mock`. Mock stubs only its *model* calls, not its pipeline — so the key-free before/after
+is real on two axes: **cost/latency** (4.0 calls, 1,280 tokens, ~$0.0056/msg → 0) and
+**retrieval**, because the baseline's keyword-overlap retrieval is deterministic, not a
+model call (hit@3 0.75 → 1.00, recall 0.58 → 0.94 is a genuine quality win, not a mock
+artefact). The baseline's lead-P/R, groundedness and script rows are a placeholder floor,
+not a verdict; `eval.py --engine baseline --real` would lift them at the same call cost. I
+could not get a key, so those stay a floor by necessity — for a label-anchored, key-free
+quality number I lean on **reference token-F1 (0.78)**, not the by-construction 1.0s.
 
 ## The deliberate flaw in the labelled data
 
@@ -70,6 +78,11 @@ when the KB says 5,200; **c059** says all five Dashain days are closed when the 
 only the first. The harness scores **raw labels** and a **corrected copy**, evidence in
 `KNOWN_LABEL_ISSUES`, so the correction is auditable.
 
+Worth stating plainly: pulsenp's *only* two misses against the raw labels are these same
+bugs. The single phone-recall miss (0.875) is **c009** — it refuses the order id — and the
+single over-refusal (0.024) is **c030** — it refuses the account-specific question. On the
+corrected labels both go to 1.0: the engine's "errors" are the labels'.
+
 ## Where this breaks
 
 - **It is a lookup, not a reasoner.** Unanticipated phrasings fall through to a refusal, or
@@ -77,9 +90,8 @@ only the first. The harness scores **raw labels** and a **corrected copy**, evid
 - **The lexicon and templates are hand-maintained.** Adding a facility means editing
   `CONCEPTS`, `CONCEPT_DOCS` and a template. Fine for 25 docs; not for a thousand.
 - **New KB gaps are only refused if the cue lists recognise them.**
-- **Groundedness 1.0 is by construction**, not independent proof — the composer can only
-  emit validated facts, and the concept check reuses the retrieval lexicon. It is a
-  regression guard, not a truth oracle.
+- **Groundedness 1.0 is by construction** (see above): a regression guard, not independent
+  proof. Trust reference token-F1 (0.78) for answer quality.
 - **The numbers are in-sample.** These 60 messages are also the development set
   (`TASK.md` says there is no hidden set), so the 1.0s are optimistic, not held-out.
 - **No keyed baseline quality is claimed**; the comparison above is a mock floor.
