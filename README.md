@@ -54,14 +54,34 @@ Never commit a key. `.env` is already in `.gitignore`.
 
 ---
 
+## Solution
+
+`pulsenp/` is a deterministic replacement for the baseline: it makes **no provider
+calls and costs $0 per message** (NLU, language detection, BM25 retrieval over the KB,
+and templated composition from validated facts — all standard library). `eval.py` scores
+both engines on the same 60 messages and writes `results/`.
+
+```bash
+python eval.py                             # baseline (offline mock) + pulsenp
+python eval.py --engine baseline --real    # fair keyed baseline, if you have a key
+```
+
+No install is required for the offline run. Read [NOTES.md](NOTES.md) for the decisions,
+the numbers, the label error I found, and where this breaks.
+
+---
+
 ## What's in here
 
 ```
 baseline.py             the naive implementation you are replacing (read it, run it)
+pulsenp/                my deterministic engine (no provider calls)
+eval.py                 the harness: scores baseline and pulsenp on all 60 messages
+NOTES.md                decisions, numbers, the label error, and limitations
 conversations.jsonl     60 labelled inbound messages — the eval set
 kb/                     25 knowledge-base documents, English and Devanagari
 business_profile.json   tenant config: which lead fields matter, and their rules
-results/                put your committed eval output here
+results/                committed eval output (summary, report, per-message jsonl)
 TASK.md                 the task, the requirements, and how we grade it
 ```
 

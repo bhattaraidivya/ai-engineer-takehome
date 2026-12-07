@@ -5,3 +5,6 @@ anthropic>=0.40.0
 
 # Nothing else is required to run baseline.py. Add whatever your solution needs
 # (retrieval, embeddings, test runner, etc.) and pin it here.
+#
+# pulsenp/ and eval.py are pure standard library: the offline eval needs no
+# install at all. The SDKs above are only for a keyed (--real) baseline run.
