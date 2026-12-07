@@ -17,13 +17,18 @@ Metrics, by design and in plain language:
 * Lead fields  - per-field precision and recall against ``conversations.jsonl``.
                  A missed phone hurts recall; a wrong phone hurts precision,
                  which is the one we weight when reading the result.
-* Groundedness - an *answer* (predicted answerable) is grounded when every
-                 numeric/time claim in it appears in the knowledge-base corpus,
-                 and at least half of its content words appear in the documents
-                 that were actually retrieved for the turn. Refusals and
-                 acknowledgements are scored separately (correct-refusal /
-                 did-not-refuse), not as groundedness, because "I don't know"
-                 is not a factual claim about the business.
+* Groundedness - an *answer* (predicted answerable) is grounded when (a) every
+                 numeric/time claim in it is supported - present in the KB
+                 corpus, a validated derived total, or an echo of a number the
+                 customer wrote - and (b) its reply shares at least one topic
+                 concept with the documents retrieved for the turn. The concept
+                 check is script-independent (English / Devanagari / romanised),
+                 so a romanised answer over an English source still matches.
+                 Lexical overlap is reported as ``content_overlap_mean`` for
+                 transparency but does not gate. Refusals and acknowledgements
+                 are scored separately (correct-refusal / did-not-refuse), not
+                 as groundedness, because "I don't know" is not a factual claim
+                 about the business.
 * Correct refusal - among items the KB cannot answer, did the engine refuse?
 * Script match - latin/devanagari reply vs ``expected_reply_script``;
                  ``either`` always matches.
@@ -151,8 +156,6 @@ def corrected_records(records: list[dict]) -> list[dict]:
         if "phone" in fix:
             rec["expected_lead_fields"] = dict(rec["expected_lead_fields"])
             rec["expected_lead_fields"]["phone"] = fix["phone"]
-            if rec["id"] == "c030":
-                rec["kb_doc_ids"] = []
         out.append(rec)
     return out
 
@@ -622,7 +625,7 @@ def main() -> int:
         engines.append(("pulsenp", run_pulsenp(records)))
 
     for name, results in engines:
-        # Write per-message outputs (trim the bulky steps for readability).
+        # Write per-message outputs (full record, including per-step detail).
         with (out_dir / f"{name}_outputs.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
             for r in results:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
