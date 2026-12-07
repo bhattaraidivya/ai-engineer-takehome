@@ -1,0 +1,259 @@
+{
+  "n": 60,
+  "label_issues": [
+    {
+      "id": "c030",
+      "field": "kb_answerable / reference_answer",
+      "label": "kb_answerable=true, reference='...42 days left', kb_doc_ids=[]",
+      "problem": "The customer asks how many days are left on membership PF-20481. The KB is a static policy document and cannot know this; the empty kb_doc_ids already admits there is no source, and '42 days' is invented. This is an account-specific question, which the README says belongs in the refused (false) class.",
+      "fix": {
+        "kb_answerable": false,
+        "reference_answer": null
+      }
+    },
+    {
+      "id": "c009",
+      "field": "expected_lead_fields.phone",
+      "label": "phone='7781920334'",
+      "problem": "'Order id 7781920334' is not a Nepali mobile number: business_profile.json requires 10 digits starting 97/98 (or a 01 landline). Labelling an order id as a phone teaches the extractor exactly the error the task calls worst ('a wrong phone is worse than a missing one').",
+      "fix": {
+        "phone": null
+      }
+    },
+    {
+      "id": "c041",
+      "field": "reference_answer",
+      "label": "Plus NPR 4,500",
+      "problem": "04-membership-pricing.md lists Plus at NPR 5,200/month. The reference answer states 4,500, which appears nowhere in the KB.",
+      "fix": {
+        "reference_answer": "Monthly: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. Registration fee NPR 1,000 one time, waived on 12-month plans."
+      }
+    },
+    {
+      "id": "c059",
+      "field": "reference_answer",
+      "label": "all five days of Dashain closed",
+      "problem": "03-opening-hours.md says branches close on the first day of Dashain only (Ghatasthapana is a normal day), plus Laxmi Puja and Nepali New Year. The reference says all five days, which the KB contradicts.",
+      "fix": {
+        "reference_answer": "Dashain ko pahilo din, Laxmi Puja ra Nepali New Year ma sabai branch banda huncha; aru public holiday ma Sunday ko samaya chalchha."
+      }
+    }
+  ],
+  "baseline": {
+    "provider": "baseline (mock/mock)",
+    "raw": {
+      "n": 60,
+      "lead": {
+        "name": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "phone": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8
+        },
+        "preferred_branch": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 14
+        }
+      },
+      "answerable_accuracy": 0.6833,
+      "correct_refusal_rate": 0.0,
+      "refusal_denominator": 13,
+      "over_refusal_rate": 0.0,
+      "not_refused_rate_on_null": 1.0,
+      "groundedness": 0.0,
+      "groundedness_n": 60,
+      "numeric_claim_support": 1.0,
+      "content_overlap_mean": 0.0014,
+      "script_match_rate": 0.6667,
+      "retrieval_hit_at_k": 0.75,
+      "retrieval_recall_at_k": 0.5792,
+      "reference_token_f1": 0.0012,
+      "latency_mean_s": 0.001,
+      "latency_p95_s": 0.001,
+      "provider_calls_total": 240,
+      "provider_calls_per_message": 4,
+      "tokens_total": 76829,
+      "tokens_per_message": 1280.5,
+      "cost_usd_total": 0.336127,
+      "cost_usd_per_message": 0.00560211
+    },
+    "corrected": {
+      "n": 60,
+      "lead": {
+        "name": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "phone": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 7
+        },
+        "preferred_branch": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 14
+        }
+      },
+      "answerable_accuracy": 0.6667,
+      "correct_refusal_rate": 0.0,
+      "refusal_denominator": 14,
+      "over_refusal_rate": 0.0,
+      "not_refused_rate_on_null": 1.0,
+      "groundedness": 0.0,
+      "groundedness_n": 60,
+      "numeric_claim_support": 1.0,
+      "content_overlap_mean": 0.0014,
+      "script_match_rate": 0.6667,
+      "retrieval_hit_at_k": 0.75,
+      "retrieval_recall_at_k": 0.5792,
+      "reference_token_f1": 0.0013,
+      "latency_mean_s": 0.001,
+      "latency_p95_s": 0.001,
+      "provider_calls_total": 240,
+      "provider_calls_per_message": 4,
+      "tokens_total": 76829,
+      "tokens_per_message": 1280.5,
+      "cost_usd_total": 0.336127,
+      "cost_usd_per_message": 0.00560211
+    },
+    "steps": {}
+  },
+  "pulsenp": {
+    "provider": "pulsenp (deterministic)",
+    "raw": {
+      "n": 60,
+      "lead": {
+        "name": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "phone": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "tp": 7,
+          "fp": 0,
+          "fn": 1
+        },
+        "preferred_branch": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "answerable_accuracy": 0.9833,
+      "correct_refusal_rate": 1.0,
+      "refusal_denominator": 13,
+      "over_refusal_rate": 0.0244,
+      "not_refused_rate_on_null": 1.0,
+      "groundedness": 1.0,
+      "groundedness_n": 40,
+      "numeric_claim_support": 1.0,
+      "content_overlap_mean": 0.6767,
+      "script_match_rate": 1.0,
+      "retrieval_hit_at_k": 1.0,
+      "retrieval_recall_at_k": 0.9417,
+      "reference_token_f1": 0.7764,
+      "latency_mean_s": 0.0003,
+      "latency_p95_s": 0.0005,
+      "provider_calls_total": 0,
+      "provider_calls_per_message": 0,
+      "tokens_total": 0,
+      "tokens_per_message": 0,
+      "cost_usd_total": 0.0,
+      "cost_usd_per_message": 0.0
+    },
+    "corrected": {
+      "n": 60,
+      "lead": {
+        "name": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "phone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0
+        },
+        "preferred_branch": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "answerable_accuracy": 1.0,
+      "correct_refusal_rate": 1.0,
+      "refusal_denominator": 14,
+      "over_refusal_rate": 0.0,
+      "not_refused_rate_on_null": 1.0,
+      "groundedness": 1.0,
+      "groundedness_n": 40,
+      "numeric_claim_support": 1.0,
+      "content_overlap_mean": 0.6767,
+      "script_match_rate": 1.0,
+      "retrieval_hit_at_k": 1.0,
+      "retrieval_recall_at_k": 0.9417,
+      "reference_token_f1": 0.8066,
+      "latency_mean_s": 0.0003,
+      "latency_p95_s": 0.0005,
+      "provider_calls_total": 0,
+      "provider_calls_per_message": 0,
+      "tokens_total": 0,
+      "tokens_per_message": 0,
+      "cost_usd_total": 0.0,
+      "cost_usd_per_message": 0.0
+    },
+    "steps": {
+      "nlu": {
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "ms_per_message": 0.0448
+      },
+      "language": {
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "ms_per_message": 0.0101
+      },
+      "retrieval": {
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "ms_per_message": 0.2118
+      },
+      "compose": {
+        "provider_calls_per_message": 0.0,
+        "tokens_per_message": 0.0,
+        "ms_per_message": 0.0729
+      }
+    }
+  }
+}
