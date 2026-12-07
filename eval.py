@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
@@ -73,6 +74,26 @@ BASELINE_OUTPUT_USD_PER_MTOK = 10.00
 # Documented blended estimate for the baseline: we assume the usual ~3:1
 # input:output mix of a chat turn. Clearly labelled as an estimate.
 BASELINE_BLENDED_USD_PER_MTOK = 0.75 * BASELINE_INPUT_USD_PER_MTOK + 0.25 * BASELINE_OUTPUT_USD_PER_MTOK
+
+
+def _load_dotenv(path: Path) -> None:
+    """Populate ``os.environ`` from a simple ``KEY=VALUE`` .env file.
+
+    Stdlib-only (so the offline run still needs no install) and it never
+    overrides a value already set in the environment. ``.env`` is gitignored;
+    this is only a convenience for a keyed ``--real`` run.
+    """
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
 
 
 # ---------------------------------------------------------------------------
@@ -608,6 +629,7 @@ def main() -> int:
     ap.add_argument("--real", action="store_true", help="run the baseline against a real provider")
     ap.add_argument("--out-dir", default="results")
     args = ap.parse_args()
+    _load_dotenv(ROOT / ".env")  # convenience for a keyed --real run; gitignored
 
     out_dir = ROOT / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
